@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Peel — nested JSON unwrapper</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Syne:wght@600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <div class="atmosphere" aria-hidden="true"></div>
+
+    <header class="top">
+      <div class="brand">
+        <span class="brand-mark" aria-hidden="true"></span>
+        <h1>Peel</h1>
+      </div>
+      <p class="tagline">Paste stringified JSON. Peel the layers. Search and edit the result.</p>
+    </header>
+
+    <main class="layout">
+      <section class="panel input-panel" aria-labelledby="input-heading">
+        <div class="panel-head">
+          <h2 id="input-heading">Input</h2>
+          <div class="panel-actions">
+            <button type="button" class="ghost" id="paste-btn" title="Paste from clipboard">
+              Paste
+            </button>
+            <button type="button" class="ghost" id="clear-btn">Clear</button>
+            <button type="button" class="ghost" id="sample-btn">Sample</button>
+          </div>
+        </div>
+        <label class="sr-only" for="raw-input">Stringified JSON</label>
+        <textarea
+          id="raw-input"
+          spellcheck="false"
+          placeholder='{"payload":"{\"nested\":\"{\\\"ok\\\":true}\"}"}'
+        ></textarea>
+        <div class="input-foot">
+          <label class="pass-control">
+            Max passes
+            <select id="max-passes" aria-label="Maximum unwrap passes">
+              <option value="1">1</option>
+              <option value="2">2</option>
+              <option value="3" selected>3</option>
+              <option value="5">5</option>
+            </select>
+          </label>
+          <label class="toggle">
+            <input type="checkbox" id="deep-unwrap" checked />
+            Deep unwrap string values
+          </label>
+          <button type="button" class="primary" id="peel-btn">Peel</button>
+        </div>
+      </section>
+
+      <section class="panel output-panel" aria-labelledby="output-heading">
+        <div class="panel-head">
+          <h2 id="output-heading">Result</h2>
+          <div class="status" id="status" role="status" aria-live="polite"></div>
+          <div class="panel-actions">
+            <div class="view-toggle" role="group" aria-label="Result view">
+              <button type="button" class="segment active" data-view="tree" id="view-tree">
+                Tree
+              </button>
+              <button type="button" class="segment" data-view="raw" id="view-raw">Raw</button>
+            </div>
+            <button type="button" class="ghost" id="copy-btn" disabled>Copy</button>
+            <button type="button" class="ghost" id="download-btn" disabled>Download</button>
+          </div>
+        </div>
+
+        <div class="search-bar" id="search-bar" hidden>
+          <label class="sr-only" for="search-input">Search in result</label>
+          <input
+            id="search-input"
+            type="search"
+            placeholder="Search keys or values…"
+            autocomplete="off"
+            spellcheck="false"
+          />
+          <span class="match-count" id="match-count"></span>
+          <button type="button" class="ghost icon" id="prev-match" aria-label="Previous match" disabled>
+            ↑
+          </button>
+          <button type="button" class="ghost icon" id="next-match" aria-label="Next match" disabled>
+            ↓
+          </button>
+        </div>
+
+        <div class="output-stage">
+          <div id="tree-view" class="tree-view" hidden></div>
+          <textarea
+            id="raw-output"
+            class="raw-output"
+            spellcheck="false"
+            hidden
+            aria-label="Editable pretty JSON"
+          ></textarea>
+          <div id="empty-state" class="empty-state">
+            <p>Nothing peeled yet.</p>
+            <p class="hint">Drop stringified JSON on the left — Peel will unwrap nested layers.</p>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <script src="app.js"></script>
+  </body>
+</html>
